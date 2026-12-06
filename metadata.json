@@ -1,0 +1,8 @@
+{
+  "name": "diverse — Premium Streetwear",
+  "description": "Different by nature. Minimalist heavyweight streetwear essentials crafted with quiet branding, 480 GSM fabrics, and Paystack checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

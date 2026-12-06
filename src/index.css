@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0B0B0C;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #F4F4F1;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 46s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrap:hover .animate-marquee,
+.marquee-wrap:hover .animate-marquee-slow {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-marquee-slow {
+    animation: none;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Custom hairline scrollbars for drawers */
+.drawer-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 120, 124, 0.35) transparent;
+}
+.drawer-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.drawer-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.drawer-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(120, 120, 124, 0.35);
+}
+
+/* Calibrated garment-dye tonal studio filter presets */
+.tint-none {
+  filter: none;
+}
+.tint-ash {
+  filter: brightness(1.24) contrast(0.84) saturate(0.75);
+}
+.tint-charcoal {
+  filter: brightness(1.12) contrast(0.92) saturate(0.85);
+}
+.tint-obsidian {
+  filter: brightness(0.74) contrast(1.22) saturate(0.85);
+}
+.tint-navy {
+  filter: brightness(1.06) sepia(0.32) hue-rotate(176deg) saturate(1.45) contrast(0.98);
+}
+.tint-olive {
+  filter: brightness(1.05) sepia(0.34) hue-rotate(48deg) saturate(1.15) contrast(0.97);
+}
+.tint-umber {
+  filter: brightness(1.06) sepia(0.36) hue-rotate(346deg) saturate(1.18) contrast(0.98);
+}
+.tint-oxblood {
+  filter: brightness(1.04) sepia(0.36) hue-rotate(308deg) saturate(1.45) contrast(1.02);
+}
+.tint-sand {
+  filter: brightness(0.94) sepia(0.22) saturate(1.18) contrast(1.03);
+}
+.tint-mist {
+  filter: brightness(0.96) sepia(0.14) hue-rotate(174deg) saturate(0.95) contrast(1.02);
+}
+.tint-sage {
+  filter: brightness(0.95) sepia(0.2) hue-rotate(62deg) saturate(0.98) contrast(1.02);
+}
+.tint-stone {
+  filter: brightness(0.89) saturate(0.42) contrast(1.05);
+}
+
+/* Dark-mode gentle paper softening on studio cards */
+.dark .studio-photo-soft {
+  opacity: 0.94;
+}
+
+/* Subtle stitched embroidery & matte puff-print micro relief */
+.embroidery-light {
+  color: #ebebe5;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.72));
+}
+.embroidery-dark {
+  color: #161618;
+  filter: drop-shadow(0 0.5px 0.5px rgba(255, 255, 255, 0.45));
+}
+
